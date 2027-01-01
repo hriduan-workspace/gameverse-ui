@@ -10,8 +10,29 @@
   inspection plus automated guard tests, pending a real browser pass.
 - Guide desks carry preparation status. No guide is invented to fill a panel.
 - Briefing form is a labelled local demo. No mailing list exists behind it.
-- Newsroom email, UniBuddy address, Auralyn address all read as Not stated.
+- Newsroom email reads as Not stated. Farzana Foundation is the only foundation name used.
 - Two newest story cards link to the live publication home until exact slugs are verified.
+
+## v1.4.0, 2 January 2027
+
+- Outbound link law applied. GameVerse now links only to interconnected
+  destinations plus the Omor Consortium hub. Nothing else is linked.
+  Allowed hosts measured: game-verse.live, technogalaxy.tech,
+  hriduan-workspace.github.io hub path only, facebook.com, instagram.com.
+- Omor Consortium hub linked in every footer plus the About network panel.
+- Non-interconnected sister mentions removed from pages, README, changelog.
+- Farzana Foundation named on the About page. Old foundation name count is
+  zero across generated pages, README, changelog, guarded by tests.
+- Rich honest content added to every header page. Home gains label reading,
+  rumour meter explanation, coverage scope, never-cover list, daily rhythm,
+  priority explanation. News gains desks, evidence workflow, corrections
+  policy, archive guide. GTA 6 gains label examples, watch-next signals,
+  leak handling. Play gains shelf guides, session tips, accessibility notes.
+  About gains mission, honest planned ownership, standards in practice.
+  Contact gains sending guidance, response honesty, plain FAQ.
+- Completeness measured per page in the README with the basis stated.
+  No page claims 100 percent. Targets describe a fuller build.
+- Exact high-resolution imagery, dark plus light parity, footer fixes held.
 
 ## v1.3.0, 2 January 2027
 

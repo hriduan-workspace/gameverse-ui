@@ -55,7 +55,9 @@ The suite checks routes, clean URLs, relative link resolution, module order,
 dark plus light tokens, contrast ratios, comma rule, banned invented numbers,
 exact image placement, alt text, image resolution minimums, true dimension
 attributes matched against each image file, overflow guards, clamp type,
-footer stacking, footer tap targets, safe-area clearance, width arithmetic
+footer stacking, footer tap targets, safe-area clearance, outbound link law,
+removed sister names, old foundation name count, rich content modules,
+width arithmetic
 at 320, 360, 390, 768, 1024, 1280, 1600, 1920 pixels,
 sitemap, robots, size budget, base URL switching.
 Results land in `tests/TEST-REPORT.txt`.
@@ -81,10 +83,36 @@ No other file needs touching for the address switch.
 
 ## Interlink map
 
+- Omor Consortium hub: https://hriduan-workspace.github.io/omor-consortium/
+  linked in every footer plus the About network panel
 - TechnoGalaxy: https://technogalaxy.tech/ linked in the network footer
 - Live GameVerse publication: https://game-verse.live/ linked for full articles plus play
-- UniBuddy: live address Not stated, name listed without a link
-- Auralyn: live address Not stated, name listed without a link
+- Own Facebook Page plus own Instagram profile linked in the utility bar
+- Nothing else is linked. Outbound hosts are guarded by an automated test.
+- Farzana Foundation is named on the About page without a direct link.
+  Readers reach it through the Omor Consortium hub.
+
+## Completeness by page
+
+Measured 2 January 2027 from the generated pages. Basis: five capped ratios
+averaged per page. Sections count distinct content modules excluding story
+cards. Words count visible text. Interactive counts buttons, inputs, details
+elements. Images count image tags. Outbound counts allowed external links.
+Targets describe a full build, so no page claims 100 percent yet.
+
+| Page | Sections | Words | Interactive | Images | Outbound | Completeness |
+|---|---|---|---|---|---|---|
+| Home `/` | 17/18 | 1491/1700 | 15/16 | 14/15 | 27/28 | 93% |
+| News `/news/` | 10/12 | 830/1050 | 10/11 | 9/10 | 20/21 | 88% |
+| GTA 6 `/gta-6/` | 13/14 | 845/1150 | 10/11 | 7/8 | 15/16 | 88% |
+| Play `/play/` | 7/10 | 532/850 | 10/11 | 9/10 | 15/16 | 81% |
+| About `/about/` | 9/11 | 613/950 | 10/11 | 5/7 | 15/16 | 80% |
+| Contact `/contact/` | 8/10 | 524/850 | 14/15 | 5/7 | 14/15 | 80% |
+
+Header options map onto these pages: GTA 6, News, Updates, Industry, Guides,
+Reviews, Play, Subscribe, Theme, Search. Updates plus Industry plus Reviews
+anchor into the News page. Guides anchors into the GTA 6 page. Subscribe
+anchors to the briefing panel. Theme plus Search work on every page.
 
 ## Truth rules
 
