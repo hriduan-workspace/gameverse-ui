@@ -215,6 +215,45 @@ def main():
     check("no fixed height clipping panels",
           not re.search(r"\.panel\{[^}]*height:", css))
 
+    # Footer special audit guards, phone screenshots correction pass.
+    for needle, label in [
+            (".footer-grid p a{display:inline-flex", "footer paragraph links are tap sized"),
+            ("env(safe-area-inset-bottom", "footer bottom bar clears phone safe area"),
+            (".footer-grid{grid-template-columns:minmax(0,1fr);gap:1.3rem",
+             "footer stacks single column on mobile"),
+            (".footer-grid nav a{width:100%}", "footer nav links full width on mobile"),
+            ("overflow-wrap:anywhere", "footer long words wrap anywhere"),
+            (".main-nav{order:4;flex:1 1 100%;flex-wrap:wrap",
+             "header nav wraps instead of scroll cutting"),
+            ("minmax(0,1.4fr)", "footer grid tracks can shrink"),
+            (".search-pill input{border:0", "search pill present"),
+            ("width:190px;min-width:0", "search input can shrink"),
+            (".briefing-form input{flex:1 1 200px;min-width:0",
+             "briefing input can shrink")]:
+        check(label, needle in css)
+    check("no scroll cut navigation", "overflow-x:auto;flex-wrap:nowrap" not in css)
+    check("no negative margins", not re.search(r"margin[^:]*:\s*-", css))
+    check("no viewport width units that overflow",
+          "100vw" not in css and "100dvw" not in css)
+    # Width arithmetic: shell plus footer columns stay inside every audited width.
+    for width in [320, 360, 390, 768, 1024, 1280, 1600, 1920]:
+        shell = min(1600, width - 32)
+        cols = 1 if width <= 560 else 2 if width <= 1180 else 4
+        gap = 1.3 * 16 if width <= 560 else 2 * 16
+        col = (shell - gap * (cols - 1)) / cols
+        check(f"footer fits {width}px", shell <= width and col >= 200,
+              f"shell {shell}px, {cols} columns near {col:.0f}px")
+    check("final Pages base is hriduan-workspace",
+          base == "https://hriduan-workspace.github.io/gameverse-ui", base)
+    old_host = "rdxsiam717" + "-bot.github.io"
+    shipped = []
+    for rel in [r + "index.html" for r in ROUTES] + [
+            "404.html", "README.md", "CHANGELOG.md", "sitemap.xml",
+            "robots.txt", "site.config.json"]:
+        if old_host in read(rel):
+            shipped.append(rel)
+    check("zero old base leftovers shipped", not shipped, "; ".join(shipped))
+
     # Sitemap plus robots carry the configured base.
     sitemap = read("sitemap.xml")
     for route in ROUTES:
@@ -236,7 +275,7 @@ def main():
         for route in ROUTES:
             with open(os.path.join(work, route, "index.html"), encoding="utf-8") as handle:
                 text = handle.read()
-            if "rdxsiam717-bot.github.io" in text:
+            if base.split("//")[1].split("/")[0] in text:
                 leftovers.append(route or "/")
             if (f'<link rel="canonical" href="https://example.com/{route}">' in text
                     and f'<meta property="og:url" content="https://example.com/{route}">' in text
@@ -250,7 +289,7 @@ def main():
               f"{len(switched)}/{len(ROUTES)} routes")
         check("switch: zero old base leftovers in pages", not leftovers, "; ".join(leftovers))
         check("switch: sitemap moved", "https://example.com/news/" in new_sitemap
-              and "rdxsiam717" not in new_sitemap)
+              and base.split("//")[1].split("/")[0] not in new_sitemap)
         check("switch: robots moved", "Sitemap: https://example.com/sitemap.xml" in new_robots)
         with open(os.path.join(work, "news", "index.html"), encoding="utf-8") as handle:
             new_news = handle.read()

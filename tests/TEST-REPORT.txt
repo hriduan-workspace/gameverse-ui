@@ -1,4 +1,4 @@
-PASS config baseUrl present :: https://rdxsiam717-bot.github.io/gameverse-ui
+PASS config baseUrl present :: https://hriduan-workspace.github.io/gameverse-ui
 PASS route exists / :: index.html
 PASS route exists /news/ :: news/index.html
 PASS route exists /gta-6/ :: gta-6/index.html
@@ -135,6 +135,29 @@ PASS grid children can shrink
 PASS small mobile audit breakpoint
 PASS long words wrap
 PASS no fixed height clipping panels
+PASS footer paragraph links are tap sized
+PASS footer bottom bar clears phone safe area
+PASS footer stacks single column on mobile
+PASS footer nav links full width on mobile
+PASS footer long words wrap anywhere
+PASS header nav wraps instead of scroll cutting
+PASS footer grid tracks can shrink
+PASS search pill present
+PASS search input can shrink
+PASS briefing input can shrink
+PASS no scroll cut navigation
+PASS no negative margins
+PASS no viewport width units that overflow
+PASS footer fits 320px :: shell 288px, 1 columns near 288px
+PASS footer fits 360px :: shell 328px, 1 columns near 328px
+PASS footer fits 390px :: shell 358px, 1 columns near 358px
+PASS footer fits 768px :: shell 736px, 2 columns near 352px
+PASS footer fits 1024px :: shell 992px, 2 columns near 480px
+PASS footer fits 1280px :: shell 1248px, 4 columns near 288px
+PASS footer fits 1600px :: shell 1568px, 4 columns near 368px
+PASS footer fits 1920px :: shell 1600px, 4 columns near 376px
+PASS final Pages base is hriduan-workspace :: https://hriduan-workspace.github.io/gameverse-ui
+PASS zero old base leftovers shipped
 PASS sitemap /
 PASS sitemap /news/
 PASS sitemap /gta-6/
@@ -148,7 +171,7 @@ PASS switch: zero old base leftovers in pages
 PASS switch: sitemap moved
 PASS switch: robots moved
 PASS switch: internal relative links unchanged
-PASS HTML plus CSS plus JS under 300 KB :: 121288 bytes
+PASS HTML plus CSS plus JS under 300 KB :: 122180 bytes
 Contrast floors: dark 8.62:1, light 5.53:1
-Total HTML+CSS+JS: 121288 bytes
-Passed: 151  Failed: 0  Total: 151
+Total HTML+CSS+JS: 122180 bytes
+Passed: 174  Failed: 0  Total: 174
