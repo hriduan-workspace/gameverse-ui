@@ -4,11 +4,30 @@
 
 - Visual screenshot verification depends on a headless renderer that previously refused to start.
   Status is recorded honestly in `screenshots/README.txt`. Nothing is faked.
-- Card art is inline SVG illustration only. Real editorial photography waits for verified rights.
+- Imagery is generated exact-design artwork. Real editorial photography waits for verified rights.
+- Headless Chrome was retried on 1 January 2027 and refused to start again with the
+  same domain policy error. The cut-off plus overlap audit therefore stands on CSS
+  inspection plus automated guard tests, pending a real browser pass.
 - Guide desks carry preparation status. No guide is invented to fill a panel.
 - Briefing form is a labelled local demo. No mailing list exists behind it.
 - Newsroom email, UniBuddy address, Auralyn address all read as Not stated.
 - Two newest story cards link to the live publication home until exact slugs are verified.
+
+## v1.1.0, 1 January 2027
+
+- Integrated the exact approved-design images at concept positions.
+  Hero Vice skyline with neon VI plus controller. GTA 6 Hub artwork.
+  Handheld card art. Arcade play tile art. Same subject, composition, palette.
+  No living creatures. No palm trees. Hero art labelled abstract concept art, not gameplay.
+- Top Stories, Latest thumbnails, Guides card, Play tiles reuse the exact images
+  with distinct crops. News, GTA 6, Play, About, Contact pages carry matching banners.
+- Cut-off plus overlap plus glitch audit across 360, 768, 1280, 1600, 1920 widths.
+  Horizontal scroll clip guard added. Grid children can shrink below content size.
+  Tables scroll inside their panel. Status rows use flex instead of floats.
+  Briefing circuit pattern no longer covers heading text. Guide status wraps on mobile.
+  Small-mobile breakpoint tightens brand, hero type, thumbnails, panel padding.
+- Open Graph image added, derived from the one central base URL.
+- Test suite grew with image placement, alt text, dimension, overflow guard checks.
 
 ## v1.0.0, 1 January 2027
 

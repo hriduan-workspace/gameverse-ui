@@ -25,6 +25,7 @@ No other company design language is used anywhere in this build.
 - `about/` editorial standard plus evidence labels
 - `contact/` channels plus corrections route
 - `404.html` self-contained not-found page
+- `assets/img/` exact approved-design imagery, four descriptively named JPG files
 - `assets/tokens.css` design tokens for both themes
 - `assets/site.css` layout system, responsive breakpoints, focus states
 - `assets/site.js` theme toggle, story search filter, chip filters, demo briefing form
@@ -50,6 +51,7 @@ python3 tests/run_tests.py
 
 The suite checks routes, clean URLs, relative link resolution, module order,
 dark plus light tokens, contrast ratios, comma rule, banned invented numbers,
+exact image placement, alt text, image dimensions, overflow guards, clamp type,
 sitemap, robots, size budget, base URL switching.
 Results land in `tests/TEST-REPORT.txt`.
 
@@ -89,7 +91,9 @@ Briefing form is a labelled local demo. Search filters the on-page story list fo
 ## Known weaknesses
 
 - Screenshot evidence depends on a working headless renderer. See `screenshots/README.txt`.
-- Card art is inline SVG illustration. Real editorial photography waits for verified rights.
+- Imagery is generated exact-design artwork, labelled abstract concept art where it
+  shows the Vice City style skyline. It is never presented as gameplay or evidence.
+  Real editorial photography still waits for verified rights.
 - Guide desks show honest preparation status until verified guides exist.
 - Newsroom email stays Not stated until Hriduan publishes one.
 - Two newest story cards link to the live publication home until exact article URLs are verified.
