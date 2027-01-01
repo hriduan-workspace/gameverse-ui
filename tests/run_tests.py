@@ -38,6 +38,26 @@ def contrast(fg, bg):
     return (l1 + 0.05) / (l2 + 0.05)
 
 
+def jpeg_dimensions(path):
+    """Read pixel dimensions from a JPEG start-of-frame segment."""
+    with open(path, "rb") as handle:
+        data = handle.read()
+    if data[:2] != b"\xff\xd8":
+        return None
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            return None
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            height = int.from_bytes(data[i + 5:i + 7], "big")
+            width = int.from_bytes(data[i + 7:i + 9], "big")
+            return width, height
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        i += 2 + length
+    return None
+
+
 def main():
     config = json.loads(read("site.config.json"))
     base = config["baseUrl"].rstrip("/")
@@ -170,10 +190,22 @@ def main():
                    "assets/img/gta6-hub-neon-vi-controller.jpg",
                    "assets/img/card-handheld-neon-circuit.jpg",
                    "assets/img/play-arcade-cabinet-neon.jpg"]
+    # Higher resolution minimums from the 2 January 2027 image upgrade.
+    image_minimums = {"assets/img/hero-vice-skyline-vi-controller.jpg": (2400, 1350),
+                      "assets/img/gta6-hub-neon-vi-controller.jpg": (2016, 1344),
+                      "assets/img/card-handheld-neon-circuit.jpg": (1600, 1072),
+                      "assets/img/play-arcade-cabinet-neon.jpg": (1600, 1072)}
+    image_dimensions = {}
     for rel in image_files:
         path = os.path.join(ROOT, rel)
         check(f"image exists {rel}", os.path.isfile(path) and os.path.getsize(path) > 10000,
               f"{os.path.getsize(path) if os.path.isfile(path) else 0} bytes")
+        dims = jpeg_dimensions(path) if os.path.isfile(path) else None
+        image_dimensions[os.path.basename(rel)] = dims
+        minimum = image_minimums[rel]
+        check(f"image resolution minimum {rel}",
+              dims is not None and dims[0] >= minimum[0] and dims[1] >= minimum[1],
+              f"measured {dims} minimum {minimum}")
     placement = {"": ["hero-vice", "gta6-hub", "card-handheld", "play-arcade"],
                  "news/": ["card-handheld"], "gta-6/": ["gta6-hub"],
                  "play/": ["play-arcade"], "about/": ["hero-vice"],
@@ -190,14 +222,22 @@ def main():
                 img_problems.append(f"/{route} non-relative src")
             if not alt or len(alt.group(1)) < 20:
                 img_problems.append(f"/{route} weak alt")
-            if 'width="' not in tag or 'height="' not in tag:
+            width_attr = re.search(r'width="(\d+)"', tag)
+            height_attr = re.search(r'height="(\d+)"', tag)
+            if not width_attr or not height_attr:
                 img_problems.append(f"/{route} missing dimensions")
+            elif src:
+                measured = image_dimensions.get(os.path.basename(src.group(1)))
+                declared = (int(width_attr.group(1)), int(height_attr.group(1)))
+                if measured != declared:
+                    img_problems.append(
+                        f"/{route} {src.group(1)} attributes {declared} file {measured}")
             if 'loading="' not in tag:
                 img_problems.append(f"/{route} missing loading")
-    check("every img relative with alt plus dimensions plus loading",
+    check("every img relative with alt plus true dimensions plus loading",
           not img_problems, "; ".join(img_problems[:5]))
     check("hero image eager on home",
-          'hero-vice-skyline-vi-controller.jpg" width="1600" height="900"' in home
+          'hero-vice-skyline-vi-controller.jpg" width="2400" height="1350"' in home
           and 'fetchpriority="high"' in home)
     check("hero art labelled not gameplay", "Abstract concept art, not gameplay" in home)
     check("og:image from central base",
