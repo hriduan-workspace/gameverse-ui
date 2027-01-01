@@ -74,92 +74,56 @@ PLAY_TILES = [
 ]
 
 
+# Exact approved-design imagery. Generated to match the concept subject,
+# composition, palette, placement. No living creatures. No palm trees.
+IMAGES = {
+    "hero": ("assets/img/hero-vice-skyline-vi-controller.jpg", 1600, 900,
+             "Vice City style neon skyline at dusk with a gradient sun, glowing VI letters, "
+             "lime light trails plus a black game controller. Abstract concept art, not gameplay."),
+    "hub": ("assets/img/gta6-hub-neon-vi-controller.jpg", 1200, 800,
+            "Giant neon VI letters over a dark city skyline with a black game controller. "
+            "Abstract concept art, not gameplay."),
+    "card": ("assets/img/card-handheld-neon-circuit.jpg", 1000, 666,
+             "Handheld gaming console lit in lime plus magenta against glowing circuit traces. "
+             "Illustrative artwork."),
+    "play": ("assets/img/play-arcade-cabinet-neon.jpg", 1000, 666,
+             "Neon arcade cabinet with geometric game shapes plus a floating controller outline. "
+             "Illustrative artwork."),
+}
+
+# Story art keys map onto the exact images with distinct crops.
+ART_IMAGE = {
+    "city": ("hero", "72% center"),
+    "neon": ("hub", "50% center"),
+    "court": ("card", "28% center"),
+    "chart": ("card", "74% center"),
+    "guide": ("hub", "18% center"),
+    "arcade": ("play", "50% center"),
+    "racing": ("hero", "84% center"),
+    "sports": ("card", "58% center"),
+    "puzzle": ("play", "16% center"),
+}
+
+
+def img_tag(prefix, key, cls, position="50% center", eager=False):
+    path, width, height, alt = IMAGES[key]
+    loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="{cls}" src="{prefix}{path}" width="{width}" height="{height}" '
+            f'alt="{esc(alt)}" {loading} decoding="async" '
+            f'style="object-position:{position}">')
+
+
+def art_img(prefix, kind, cls):
+    key, position = ART_IMAGE.get(kind, ART_IMAGE["city"])
+    return img_tag(prefix, key, cls, position)
+
+
 def esc(text):
     return html.escape(text, quote=True)
 
 
 def pill(label):
     return f'<span class="pill pill-{label.lower()}">{esc(label)}</span>'
-
-
-def skyline_svg(cls, uid):
-    """Vice-style abstract skyline: gradient sun, towers, neon VI, controller."""
-    return f'''<svg class="{cls}" viewBox="0 0 900 560" role="img"
-      aria-label="Abstract Vice City style skyline with a neon VI sign and a game controller. Concept art, not gameplay."
-      preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="sky{uid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#12082e"/><stop offset=".55" stop-color="#2a0a4a"/>
-      <stop offset="1" stop-color="#0a1030"/>
-    </linearGradient>
-    <linearGradient id="sun{uid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd319"/><stop offset=".55" stop-color="#ff2975"/>
-      <stop offset="1" stop-color="#8c1eff"/>
-    </linearGradient>
-    <linearGradient id="vi{uid}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff4fa3"/><stop offset=".6" stop-color="#b967ff"/>
-      <stop offset="1" stop-color="#39d5e8"/>
-    </linearGradient>
-    <linearGradient id="road{uid}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#aef20a" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#aef20a"/><stop offset="1" stop-color="#39d5e8" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="900" height="560" fill="url(#sky{uid})"/>
-  <circle cx="585" cy="215" r="118" fill="url(#sun{uid})" opacity=".92"/>
-  <g fill="#0b1230">
-    <rect x="30" y="230" width="52" height="240"/><rect x="95" y="180" width="40" height="290"/>
-    <rect x="150" y="265" width="64" height="205"/><rect x="228" y="140" width="44" height="330"/>
-    <rect x="288" y="225" width="58" height="245"/><rect x="700" y="170" width="48" height="300"/>
-    <rect x="760" y="240" width="66" height="230"/><rect x="838" y="200" width="42" height="270"/>
-  </g>
-  <g fill="#ffd319" opacity=".85">
-    <rect x="105" y="205" width="7" height="10"/><rect x="105" y="240" width="7" height="10"/>
-    <rect x="240" y="170" width="7" height="10"/><rect x="240" y="215" width="7" height="10"/>
-    <rect x="712" y="200" width="7" height="10"/><rect x="712" y="250" width="7" height="10"/>
-    <rect x="775" y="275" width="7" height="10"/><rect x="48" y="270" width="7" height="10"/>
-  </g>
-  <text x="612" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="190"
-        font-weight="700" fill="none" stroke="url(#vi{uid})" stroke-width="5">VI</text>
-  <path d="M0 560 C 260 470, 420 520, 900 430 L900 560 Z" fill="#070d24"/>
-  <path d="M60 560 C 330 470, 560 505, 880 445" fill="none" stroke="url(#road{uid})" stroke-width="7"/>
-  <path d="M120 560 C 360 495, 580 520, 900 475" fill="none" stroke="#ff4fa3" stroke-width="3" opacity=".7"/>
-  <g transform="translate(560 372) rotate(-8)">
-    <path d="M20 58 C8 22 34 2 74 2 L226 2 C266 2 292 22 280 58 L262 118 C256 140 228 146 210 128
-             L188 104 L112 104 L90 128 C72 146 44 140 38 118 Z" fill="#0d1430" stroke="#39d5e8" stroke-width="2.5"/>
-    <path d="M78 38 h16 v16 h16 v16 h-16 v16 h-16 v-16 h-16 v-16 h16 Z" fill="#aef20a"/>
-    <circle cx="222" cy="44" r="10" fill="#ff4fa3"/><circle cx="248" cy="66" r="10" fill="#ffd319"/>
-    <circle cx="222" cy="88" r="10" fill="#39d5e8"/><circle cx="196" cy="66" r="10" fill="#b967ff"/>
-    <circle cx="128" cy="86" r="15" fill="#16224a" stroke="#aef20a" stroke-width="2"/>
-    <circle cx="172" cy="86" r="15" fill="#16224a" stroke="#ff4fa3" stroke-width="2"/>
-  </g>
-</svg>'''
-
-
-def thumb_svg(kind, uid):
-    palettes = {
-        "city": ("#2a0a4a", "#ff2975", "#aef20a"),
-        "neon": ("#0a1030", "#ff4fa3", "#39d5e8"),
-        "court": ("#101a33", "#ffd319", "#ff4fa3"),
-        "chart": ("#081226", "#aef20a", "#39d5e8"),
-        "guide": ("#14082e", "#b967ff", "#aef20a"),
-        "arcade": ("#0a1030", "#aef20a", "#ff4fa3"),
-        "racing": ("#160a2e", "#ff2975", "#ffd319"),
-        "sports": ("#06231a", "#39d5e8", "#aef20a"),
-        "puzzle": ("#1a0a33", "#b967ff", "#39d5e8"),
-    }
-    bg, a, b = palettes.get(kind, palettes["city"])
-    bars = "".join(
-        f'<rect x="{18 + i * 26}" y="{86 - h}" width="16" height="{h}" fill="{a if i % 2 else b}" opacity=".9"/>'
-        for i, h in enumerate([34, 52, 40, 66, 48, 74, 58]))
-    return f'''<svg class="thumb-art" viewBox="0 0 220 120" role="img" aria-label="Abstract editorial artwork"
-      preserveAspectRatio="xMidYMid slice">
-  <rect width="220" height="120" fill="{bg}"/>
-  <circle cx="172" cy="34" r="26" fill="{a}" opacity=".85"/>
-  <path d="M0 120 L60 62 L104 92 L150 48 L220 96 L220 120 Z" fill="#070d24" opacity=".88"/>
-  {bars}
-  <path d="M0 108 C 70 92, 150 100, 220 84" fill="none" stroke="{b}" stroke-width="3"/>
-</svg>'''
 
 
 def logo_svg():
@@ -191,6 +155,8 @@ def head(title, desc, route, prefix, jsonld_type="WebPage"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{PAGES_BASE}/assets/img/hero-vice-skyline-vi-controller.jpg">
+<meta property="og:image:alt" content="Vice City style neon skyline with glowing VI letters plus a game controller. Abstract concept art, not gameplay.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23081226'/%3E%3Ctext x='24' y='33' font-size='24' font-family='Georgia' font-weight='700' fill='%23aef20a' text-anchor='middle'%3EGV%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="{prefix}assets/tokens.css">
@@ -279,7 +245,7 @@ def footer(prefix):
 
 def story_card(story, prefix):
     return f'''<article class="story-card" data-search-item data-module="story-card">
-  <a class="story-art" href="{story['url']}">{thumb_svg(story['art'], story['art'])}</a>
+  <a class="story-art" href="{story['url']}">{art_img(prefix, story['art'], 'thumb-art')}</a>
   <p class="card-meta">{pill(story['label'])} <span class="card-cat">{esc(story['cat'])}</span></p>
   <h3><a href="{story['url']}">{esc(story['title'])}</a></h3>
   <p>{esc(story['excerpt'])}</p>
@@ -287,10 +253,10 @@ def story_card(story, prefix):
 </article>'''
 
 
-def latest_rows():
+def latest_rows(prefix=""):
     rows = ""
     for s in STORIES:
-        rows += f'''<li data-search-item><a href="{s['url']}">{thumb_svg(s['art'], 'latest-' + s['art'])}
+        rows += f'''<li data-search-item><a href="{s['url']}">{art_img(prefix, s['art'], 'thumb-art')}
         <span><strong>{esc(s['title'])}</strong>
         <small>{pill(s['label'])} {esc(s['date'])} <span aria-hidden="true">&middot;</span> {esc(s['cat'])}</small></span></a></li>'''
     return rows
@@ -310,7 +276,7 @@ def play_strip(prefix):
     tiles = ""
     for cat, title, note in PLAY_TILES:
         tiles += f'''<a class="play-tile" data-play-item data-cat="{cat.lower()}" href="{LIVE}/">
-        {thumb_svg(cat.lower(), 'play-' + cat.lower())}
+        {art_img(prefix, cat.lower(), 'thumb-art')}
         <span><strong>{esc(title)}</strong><small>{esc(note)}</small>
         <span class="play-now">Play on the live site</span></span></a>'''
     chips = "".join(
@@ -348,7 +314,7 @@ def home_page():
     prefix = ""
     lead = STORIES[0]
     top_cards = "".join(story_card(s, prefix) for s in STORIES[1:]) + f'''<article class="story-card" data-search-item data-module="story-card">
-  <a class="story-art" href="about/">{thumb_svg('guide', 'guide-card')}</a>
+  <a class="story-art" href="about/">{art_img(prefix, 'guide', 'thumb-art')}</a>
   <p class="card-meta">{pill('Guide')} <span class="card-cat">Standards</span></p>
   <h3><a href="about/">How GameVerse Labels Evidence Before Publishing</a></h3>
   <p>Confirmed, reported, unconfirmed, speculation plus estimate each mean one thing here.
@@ -370,7 +336,8 @@ def home_page():
 <main id="main" class="page-shell">
   <div class="hero-grid">
     <section class="hero-panel" data-module="hero" aria-labelledby="lead-title">
-      {skyline_svg('hero-art', 'hero')}
+      {img_tag(prefix, 'hero', 'hero-art', '72% center', eager=True)}
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="hero-pills">{pill('Reported')} <span class="pill pill-outline">Editor pick</span></p>
         <p class="hero-eyebrow">GTA 6 <span aria-hidden="true">&mdash;</span> LEAD STORY</p>
@@ -421,7 +388,7 @@ def home_page():
       <section class="panel" data-module="latest" aria-labelledby="latest-title">
         <div class="panel-head"><h2 id="latest-title">Latest</h2>
         <a href="news/">View all <span aria-hidden="true">&rarr;</span></a></div>
-        <ul class="latest-list">{latest_rows()}</ul>
+        <ul class="latest-list">{latest_rows(prefix)}</ul>
       </section>
     </aside>
   </div>
@@ -435,7 +402,7 @@ def home_page():
     <section class="panel hub-panel" data-module="gta6-hub" aria-labelledby="hub-title">
       <div class="panel-head"><h2 id="hub-title"><span class="hub-vi" aria-hidden="true">VI</span> GTA 6 HUB</h2>
       <a href="gta-6/">Explore everything <span aria-hidden="true">&rarr;</span></a></div>
-      <div class="hub-art">{skyline_svg('hub-art-svg', 'hub')}
+      <div class="hub-art">{img_tag(prefix, 'hub', 'hub-art-img', '50% center')}
         <p class="hub-art-caption"><strong>VICE CITY AWAITS</strong>
         <small>Abstract concept art. Not gameplay.</small></p></div>
       <div class="hub-tiles">
@@ -513,6 +480,10 @@ def news_page():
   <p>Every story below carries its evidence label in plain sight.
   Allegations stay allegations. Estimates stay estimates. Unknowns stay Not stated.</p>
 </section>
+<figure class="page-banner" data-module="news-banner">
+  {img_tag(prefix, 'card', 'page-banner-img', '50% center', eager=True)}
+  <figcaption>Newsroom card artwork. Illustrative art, never evidence.</figcaption>
+</figure>
 <section class="panel" id="updates" data-module="news-list" aria-labelledby="news-list-title">
   <div class="panel-head"><h2 id="news-list-title">All Stories</h2>
   <a href="{LIVE}/">Full archive on game-verse.live</a></div>
@@ -548,7 +519,8 @@ def gta6_page():
     body = f'''
 {breadcrumb(prefix, 'GTA 6')}
 <section class="page-hero hero-panel page-hero-art" data-module="page-hero">
-  {skyline_svg('hero-art', 'gta6hero')}
+  {img_tag(prefix, 'hub', 'hero-art', '50% center', eager=True)}
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
     <p class="hero-pills">{pill('Reported')} <span class="pill pill-outline">Hub</span></p>
     <p class="hero-eyebrow">VI <span aria-hidden="true">&mdash;</span> GTA 6 HUB</p>
@@ -624,7 +596,7 @@ def play_page():
     tiles = ""
     for cat, title, note in PLAY_TILES:
         tiles += f'''<a class="play-tile play-tile-large" data-play-item data-cat="{cat.lower()}" href="{LIVE}/">
-        {thumb_svg(cat.lower(), 'playpage-' + cat.lower())}
+        {art_img(prefix, cat.lower(), 'thumb-art')}
         <span><strong>{esc(title)}</strong><small>{esc(note)}</small>
         <span class="play-now">Play on game-verse.live</span></span></a>'''
     chips = "".join(
@@ -639,6 +611,10 @@ def play_page():
   Start with the reporting, then take a short break in the browser.</p>
   <p><a class="read-link" href="{prefix}news/">Read the latest news first <span aria-hidden="true">&rarr;</span></a></p>
 </section>
+<figure class="page-banner" data-module="play-banner">
+  {img_tag(prefix, 'play', 'page-banner-img', '50% center', eager=True)}
+  <figcaption>Arcade shelf artwork. Illustrative art, never a screenshot.</figcaption>
+</figure>
 <section class="play-strip" data-module="play-strip" aria-labelledby="play-page-title">
   <div class="play-strip-head">
     <h2 id="play-page-title">Game Shelves</h2>
@@ -652,7 +628,7 @@ def play_page():
 <section class="panel" data-module="latest" aria-labelledby="play-latest-title">
   <div class="panel-head"><h2 id="play-latest-title">Back to the News</h2>
   <a href="{prefix}news/">View all <span aria-hidden="true">&rarr;</span></a></div>
-  <ul class="latest-list">{latest_rows()}</ul>
+  <ul class="latest-list">{latest_rows(prefix)}</ul>
   <p class="search-empty" data-search-empty hidden>No story matches that search.</p>
 </section>
 {briefing_panel()}'''
@@ -673,6 +649,10 @@ def about_page():
   <p>GameVerse is a gaming newsroom with a browser arcade attached, never the reverse.
   GTA 6 coverage leads, evidence labels guard every claim, browser play waits its turn.</p>
 </section>
+<figure class="page-banner" data-module="about-banner">
+  {img_tag(prefix, 'hero', 'page-banner-img', '72% center', eager=True)}
+  <figcaption>Vice City style abstract concept art. Not gameplay.</figcaption>
+</figure>
 <div class="row-grid row-two">
   <section class="panel" data-module="standard" aria-labelledby="standard-title">
     <h2 id="standard-title">Editorial Standard</h2>
@@ -721,6 +701,10 @@ def contact_page():
   <p>Tips, corrections plus evidence links are welcome.
   A correction with a primary source jumps the queue every time.</p>
 </section>
+<figure class="page-banner" data-module="contact-banner">
+  {img_tag(prefix, 'card', 'page-banner-img', '58% center', eager=True)}
+  <figcaption>Newsroom card artwork. Illustrative art, never evidence.</figcaption>
+</figure>
 <div class="row-grid row-two">
   <section class="panel" data-module="contact-channels" aria-labelledby="channels-title">
     <h2 id="channels-title">Channels</h2>
@@ -808,6 +792,11 @@ TOKENS_CSS = """/* GameVerse design tokens. Vice Editorial plus Arcade Press.
 
 SITE_CSS = """*{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%}
+.hero-grid>*,.row-grid>*,.rail>*,.story-grid>*,.play-tiles>*,.footer-grid>*{min-width:0}
+.panel,.story-card,.play-tile,.guide-text,.latest-list span{min-width:0}
+h1,h2,h3,p,li,td,th{overflow-wrap:break-word}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);
   font-size:16px;line-height:1.55}
 a{color:var(--accent-text)}
@@ -854,7 +843,13 @@ a:hover{text-decoration-thickness:2px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:1.1rem;align-items:stretch}
 .hero-panel{position:relative;border:1px solid var(--border);border-radius:var(--radius);
   overflow:hidden;background:#0a1030;color:#f4f7ef;min-height:560px;display:flex}
-.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,26,.55),rgba(5,8,26,.05) 65%)}
+.page-banner{margin:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.page-banner-img{width:100%;height:clamp(180px,32vw,340px);object-fit:cover;display:block}
+.page-banner figcaption{padding:.65rem 1rem;font-size:.8rem;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase}
+.thumb-art{object-fit:cover}
 .hero-copy{position:relative;z-index:1;padding:clamp(1.2rem,3vw,2.6rem);max-width:720px;
   display:flex;flex-direction:column;gap:.9rem;justify-content:center;
   background:linear-gradient(90deg,rgba(5,8,26,.88) 0%,rgba(5,8,26,.72) 55%,rgba(5,8,26,.12) 100%)}
@@ -938,7 +933,7 @@ a:hover{text-decoration-thickness:2px}
 .card-date{color:var(--muted);font-size:.82rem}
 .hub-vi{color:var(--magenta-text)}
 .hub-art{position:relative;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border)}
-.hub-art-svg{width:100%;height:210px;display:block}
+.hub-art-img{width:100%;height:210px;display:block;object-fit:cover}
 .hub-art-caption{position:absolute;left:1rem;bottom:.7rem;margin:0;color:#f4f7ef;
   display:flex;flex-direction:column;text-shadow:0 2px 10px #000}
 .hub-art-caption small{color:#b8f135}
@@ -948,7 +943,8 @@ a:hover{text-decoration-thickness:2px}
   min-height:var(--tap);display:grid;place-items:center;background:var(--surface-2)}
 .hub-tiles a:hover{border-color:var(--accent);color:var(--accent-text)}
 .status-rows{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem;font-size:.92rem}
-.status-rows strong{float:right}
+.status-rows li{display:flex;align-items:baseline;gap:.5rem}
+.status-rows strong{margin-inline-start:auto;text-align:right}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-inline-end:.5rem}
 .dot-lime{background:#aef20a}.dot-cyan{background:#39d5e8}.dot-magenta{background:#ff2e93}
 .chip-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
@@ -962,9 +958,9 @@ a:hover{text-decoration-thickness:2px}
 .guide-icon{color:var(--accent-text);font-weight:700}
 .guide-text{display:flex;flex-direction:column}
 .guide-text small{color:var(--muted)}
-.guide-status{font-size:.78rem;font-weight:700;color:var(--magenta-text);white-space:nowrap}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.guide-status{font-size:.78rem;font-weight:700;color:var(--magenta-text);text-align:right}
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:540px;border-collapse:collapse;font-size:.92rem}
 th{text-align:left;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
   padding:.6rem .5rem;border-bottom:1px solid var(--border)}
 td{padding:.8rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
@@ -978,8 +974,8 @@ td a:hover{color:var(--accent-text)}
   background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(16,26,5,.55) 14px 17px),
              repeating-linear-gradient(0deg,transparent 0 22px,rgba(16,26,5,.35) 22px 25px);
   opacity:.5;pointer-events:none}
-.briefing-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.22em;margin:0}
-.briefing-panel h2{font-family:var(--font-display);font-size:2.3rem;line-height:1.1;margin:.6rem 0}
+.briefing-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.22em;margin:0;position:relative;z-index:1}
+.briefing-panel h2{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.3rem);line-height:1.1;margin:.6rem 0;position:relative;z-index:1}
 .briefing-panel p{max-width:24rem;position:relative;z-index:1}
 .briefing-form{display:flex;gap:.6rem;flex-wrap:wrap;position:relative;z-index:1;margin-top:1rem}
 .briefing-form input{flex:1 1 200px;border:2px solid var(--accent-ink);border-radius:999px;
@@ -1043,11 +1039,30 @@ td a:hover{color:var(--accent-text)}
   .footer-grid{grid-template-columns:1fr}
   .hero-copy{padding:1.2rem}
   .utility-bar{font-size:.78rem}
-  .status-rows strong{float:none;display:block;margin-inline-start:1.5rem}
+  .status-rows li{flex-wrap:wrap}
+  .status-rows strong{margin-inline-start:1.5rem;text-align:left}
 }
 @media (min-width:2000px){
   html{font-size:20px}
   :root{--shell:min(1900px,100% - 4rem)}
+}
+@media (max-width:400px){
+  .brand-name{font-size:1.18rem}
+  .brand-sub{letter-spacing:.3em}
+  .subscribe-btn{flex:1 1 auto;justify-content:center}
+  .theme-toggle{flex:0 1 auto}
+  .hero-panel{min-height:0}
+  .hero-copy{gap:.75rem}
+  .hero-copy h1{font-size:clamp(1.9rem,9vw,2.4rem)}
+  .page-hero h1{font-size:clamp(1.85rem,8.5vw,2.4rem)}
+  .guide-list li{grid-template-columns:auto 1fr}
+  .guide-status{grid-column:2;text-align:left}
+  .latest-list a{grid-template-columns:64px 1fr}
+  .latest-list .thumb-art{width:64px;height:48px}
+  .briefing-panel{padding:1.2rem}
+  .briefing-panel::after{width:70px;opacity:.35}
+  .panel{padding:1.05rem}
+  .play-strip{padding:1.05rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
