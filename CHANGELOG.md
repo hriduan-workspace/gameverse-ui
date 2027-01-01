@@ -13,6 +13,22 @@
 - Newsroom email, UniBuddy address, Auralyn address all read as Not stated.
 - Two newest story cards link to the live publication home until exact slugs are verified.
 
+## v1.3.0, 2 January 2027
+
+- Higher resolution exact approved-design imagery integrated at the same positions.
+  Same subjects, composition, palette, crops, placement, alt text, lazy loading.
+  No living creatures. No palm trees. Hero art stays labelled abstract concept art.
+- Measured dimensions, old to new:
+  Hero Vice skyline 1600x900 to 2400x1350, 695453 bytes.
+  GTA 6 Hub artwork 1200x800 to 2016x1344, 447712 bytes.
+  Handheld card art 1000x666 to 1600x1072, 326855 bytes.
+  Arcade play tile art 1000x666 to 1600x1072, 413593 bytes.
+- Width plus height attributes regenerated from the new measured dimensions.
+- Automated guards now assert each image file meets its resolution minimum.
+  Guards also assert every width plus height attribute matches its image file.
+- GameVerse carries no Bangladesh map, so no map replacement applies here.
+  Its only map content is GTA 6 map-claims text with evidence labels.
+
 ## v1.2.0, 2 January 2027
 
 - Urgent correction pass after phone screenshot review. Footers audited first.

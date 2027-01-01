@@ -26,6 +26,8 @@ No other company design language is used anywhere in this build.
 - `contact/` channels plus corrections route
 - `404.html` self-contained not-found page
 - `assets/img/` exact approved-design imagery, four descriptively named JPG files
+  at higher resolution since v1.3.0: hero 2400x1350, hub 2016x1344,
+  handheld 1600x1072, arcade 1600x1072, measured from the files on disk
 - `assets/tokens.css` design tokens for both themes
 - `assets/site.css` layout system, responsive breakpoints, focus states
 - `assets/site.js` theme toggle, story search filter, chip filters, demo briefing form
@@ -51,7 +53,8 @@ python3 tests/run_tests.py
 
 The suite checks routes, clean URLs, relative link resolution, module order,
 dark plus light tokens, contrast ratios, comma rule, banned invented numbers,
-exact image placement, alt text, image dimensions, overflow guards, clamp type,
+exact image placement, alt text, image resolution minimums, true dimension
+attributes matched against each image file, overflow guards, clamp type,
 footer stacking, footer tap targets, safe-area clearance, width arithmetic
 at 320, 360, 390, 768, 1024, 1280, 1600, 1920 pixels,
 sitemap, robots, size budget, base URL switching.
