@@ -13,6 +13,23 @@
 - Newsroom email, UniBuddy address, Auralyn address all read as Not stated.
 - Two newest story cards link to the live publication home until exact slugs are verified.
 
+## v1.2.0, 2 January 2027
+
+- Urgent correction pass after phone screenshot review. Footers audited first.
+  Footer paragraph links now carry full 44 pixel tap targets.
+  Footer stacks in one generous column on mobile. Nav links run full width.
+  Bottom legal bar clears the phone safe area. Long footer words wrap anywhere.
+- Header navigation wraps on tablet plus phone instead of scroll cutting options.
+- Every grid track uses shrinkable minimums. Search plus briefing inputs can shrink.
+  Long words wrap inside links, spans, strong text, small text, captions.
+- Width arithmetic guards cover 320, 360, 390, 768, 1024, 1280, 1600, 1920 pixels.
+  No negative margins. No viewport width units. No fixed height panel clipping.
+- GitHub username rename followed through the one central base URL field.
+  Final Pages address: https://hriduan-workspace.github.io/gameverse-ui/
+  Canonical tags, Open Graph URLs, sitemap, robots, structured data regenerated.
+  Zero old address leftovers in shipped pages, README, changelog, sitemap, robots.
+  Internal links stay relative. Custom domain switch remains one field plus regenerate.
+
 ## v1.1.0, 1 January 2027
 
 - Integrated the exact approved-design images at concept positions.

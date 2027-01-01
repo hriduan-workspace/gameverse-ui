@@ -52,6 +52,8 @@ python3 tests/run_tests.py
 The suite checks routes, clean URLs, relative link resolution, module order,
 dark plus light tokens, contrast ratios, comma rule, banned invented numbers,
 exact image placement, alt text, image dimensions, overflow guards, clamp type,
+footer stacking, footer tap targets, safe-area clearance, width arithmetic
+at 320, 360, 390, 768, 1024, 1280, 1600, 1920 pixels,
 sitemap, robots, size budget, base URL switching.
 Results land in `tests/TEST-REPORT.txt`.
 
@@ -66,7 +68,7 @@ The site works at a domain root, under a project subpath, on any static host.
 
 One file controls every public URL: `site.config.json` at the repository root.
 One field controls the address: `baseUrl`.
-Current value: `https://rdxsiam717-bot.github.io/gameverse-ui/`
+Current value: `https://hriduan-workspace.github.io/gameverse-ui/`
 Example future value: `https://game-verse.live/`
 Change that one field, run `python3 tools/build_site.py`, redeploy the folder.
 Canonical tags, Open Graph URLs, sitemap, robots, structured data, share links
@@ -91,6 +93,10 @@ Briefing form is a labelled local demo. Search filters the on-page story list fo
 ## Known weaknesses
 
 - Screenshot evidence depends on a working headless renderer. See `screenshots/README.txt`.
+  Phone visual confirmation from Hriduan remains the final narrow-width check.
+  The 2 January 2027 correction pass audited footers first at every width from
+  320 to 1920 pixels in dark plus light tokens, fixing tap targets, stacking,
+  safe-area clearance, wrapping navigation, shrinkable grid tracks.
 - Imagery is generated exact-design artwork, labelled abstract concept art where it
   shows the Vice City style skyline. It is never presented as gameplay or evidence.
   Real editorial photography still waits for verified rights.
