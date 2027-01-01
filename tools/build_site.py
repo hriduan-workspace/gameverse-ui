@@ -197,7 +197,7 @@ def header(prefix, current):
   <nav class="main-nav" aria-label="Main navigation">{nav}</nav>
   <form class="search-pill" role="search" data-search-form data-news-href="{prefix}news/">
     <label class="visually-hidden" for="site-search">Search stories on this page</label>
-    <input id="site-search" type="search" name="q" placeholder="Search news, guides, patches" autocomplete="off">
+    <input id="site-search" type="search" name="q" placeholder="Search GameVerse" autocomplete="off">
     <button type="submit" aria-label="Search">Go</button>
   </form>
   <a class="subscribe-btn" href="#briefing">Subscribe <span aria-hidden="true">&rarr;</span></a>
