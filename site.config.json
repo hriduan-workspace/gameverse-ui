@@ -1,0 +1,1 @@
+{"baseUrl":"https://rdxsiam717-bot.github.io/gameverse-ui/","note":"One central base URL. Change baseUrl here, rerun python3 tools/build_site.py, redeploy. Canonical tags, Open Graph URLs, sitemap, robots plus structured data all update from this single value.","siteName":"GameVerse"}

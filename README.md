@@ -1,2 +1,95 @@
-# gameverse-ui
-GameVerse website UI build and test repository. Approved merged news-first design.
+# GameVerse UI
+
+Static rebuild of the GameVerse website interface, built from scratch on 1 January 2027.
+
+## Purpose
+
+GameVerse is an article-first gaming newsroom with browser games as a secondary shelf.
+GTA 6 coverage leads. Every claim carries an evidence label.
+Browser play sits near the bottom of the page, never above the news.
+
+## Locked design
+
+Approved merged design: Vice Editorial plus Arcade Press.
+Dark theme uses deep navy, lime, magenta. Light theme uses warm ivory.
+Both themes share identical content, identical modules, identical order.
+Serif display headlines, dense editorial grid, thin borders, rounded panels.
+No other company design language is used anywhere in this build.
+
+## Structure
+
+- `index.html` home, news first, play strip last
+- `news/` story index plus industry desk plus reviews desk
+- `gta-6/` GTA 6 hub with verified facts, rumour meter, guides desk
+- `play/` secondary game shelves, news links stay prominent
+- `about/` editorial standard plus evidence labels
+- `contact/` channels plus corrections route
+- `404.html` self-contained not-found page
+- `assets/tokens.css` design tokens for both themes
+- `assets/site.css` layout system, responsive breakpoints, focus states
+- `assets/site.js` theme toggle, story search filter, chip filters, demo briefing form
+- `tools/build_site.py` generator that emits every page from shared templates
+- `tests/run_tests.py` standard-library test suite
+- `site.config.json` one central base URL configuration
+
+## Local run
+
+```bash
+python3 tools/build_site.py
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/` in a browser.
+Regeneration is safe to repeat. Output files are plain HTML, CSS, JavaScript.
+
+## Test
+
+```bash
+python3 tests/run_tests.py
+```
+
+The suite checks routes, clean URLs, relative link resolution, module order,
+dark plus light tokens, contrast ratios, comma rule, banned invented numbers,
+sitemap, robots, size budget, base URL switching.
+Results land in `tests/TEST-REPORT.txt`.
+
+## Deployment boundary
+
+GitHub Pages project site. Custom domain is skipped for now by Hriduan order on 1 January 2027.
+Push plus Pages verification are authorised for this rebuild update only.
+Internal links stay clean, relative, trailing-slashed.
+The site works at a domain root, under a project subpath, on any static host.
+
+## Custom domain later: the exact one-place change
+
+One file controls every public URL: `site.config.json` at the repository root.
+One field controls the address: `baseUrl`.
+Current value: `https://rdxsiam717-bot.github.io/gameverse-ui/`
+Example future value: `https://game-verse.live/`
+Change that one field, run `python3 tools/build_site.py`, redeploy the folder.
+Canonical tags, Open Graph URLs, sitemap, robots, structured data, share links
+all update from that single value, immediately, consistently.
+Internal relative links need no edits. They already work under any host.
+No other file needs touching for the address switch.
+
+## Interlink map
+
+- TechnoGalaxy: https://technogalaxy.tech/ linked in the network footer
+- Live GameVerse publication: https://game-verse.live/ linked for full articles plus play
+- UniBuddy: live address Not stated, name listed without a link
+- Auralyn: live address Not stated, name listed without a link
+
+## Truth rules
+
+Concept artwork numbers never enter copy. No invented statistics, dates, people, prices.
+Allegations stay labelled Unconfirmed. Sales figures stay labelled Estimate.
+Unknown details read as Not stated. Rumour Meter stays qualitative, without a percentage.
+Briefing form is a labelled local demo. Search filters the on-page story list for real.
+
+## Known weaknesses
+
+- Screenshot evidence depends on a working headless renderer. See `screenshots/README.txt`.
+- Card art is inline SVG illustration. Real editorial photography waits for verified rights.
+- Guide desks show honest preparation status until verified guides exist.
+- Newsroom email stays Not stated until Hriduan publishes one.
+- Two newest story cards link to the live publication home until exact article URLs are verified.
