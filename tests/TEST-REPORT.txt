@@ -1,0 +1,129 @@
+PASS config baseUrl present :: https://rdxsiam717-bot.github.io/gameverse-ui
+PASS route exists / :: index.html
+PASS route exists /news/ :: news/index.html
+PASS route exists /gta-6/ :: gta-6/index.html
+PASS route exists /play/ :: play/index.html
+PASS route exists /about/ :: about/index.html
+PASS route exists /contact/ :: contact/index.html
+PASS file exists 404.html
+PASS file exists robots.txt
+PASS file exists sitemap.xml
+PASS file exists assets/tokens.css
+PASS file exists assets/site.css
+PASS file exists assets/site.js
+PASS file exists site.config.json
+PASS canonical /
+PASS og:url /
+PASS json-ld url /
+PASS single h1 /
+PASS skip link /
+PASS theme toggle /
+PASS no root-absolute internal links /
+PASS no .html internal links /
+PASS canonical /news/
+PASS og:url /news/
+PASS json-ld url /news/
+PASS single h1 /news/
+PASS skip link /news/
+PASS theme toggle /news/
+PASS no root-absolute internal links /news/
+PASS no .html internal links /news/
+PASS canonical /gta-6/
+PASS og:url /gta-6/
+PASS json-ld url /gta-6/
+PASS single h1 /gta-6/
+PASS skip link /gta-6/
+PASS theme toggle /gta-6/
+PASS no root-absolute internal links /gta-6/
+PASS no .html internal links /gta-6/
+PASS canonical /play/
+PASS og:url /play/
+PASS json-ld url /play/
+PASS single h1 /play/
+PASS skip link /play/
+PASS theme toggle /play/
+PASS no root-absolute internal links /play/
+PASS no .html internal links /play/
+PASS canonical /about/
+PASS og:url /about/
+PASS json-ld url /about/
+PASS single h1 /about/
+PASS skip link /about/
+PASS theme toggle /about/
+PASS no root-absolute internal links /about/
+PASS no .html internal links /about/
+PASS canonical /contact/
+PASS og:url /contact/
+PASS json-ld url /contact/
+PASS single h1 /contact/
+PASS skip link /contact/
+PASS theme toggle /contact/
+PASS no root-absolute internal links /contact/
+PASS no .html internal links /contact/
+PASS unique titles :: 6 titles
+PASS unique descriptions
+PASS internal link crawl resolves
+PASS home module order :: hero > rumour-meter > verified-facts > latest > top-stories > gta6-hub > guides-finder > updates-desk > label-legend > briefing > play-strip
+PASS play strip is last module
+PASS dark tokens
+PASS light tokens
+PASS token --bg both themes
+PASS token --surface both themes
+PASS token --text both themes
+PASS token --muted both themes
+PASS token --accent both themes
+PASS token --border both themes
+PASS token --focus both themes
+PASS contrast dark --text on --bg :: 18.17:1
+PASS contrast dark --text on --surface :: 16.86:1
+PASS contrast dark --muted on --bg :: 10.69:1
+PASS contrast dark --muted on --surface :: 9.91:1
+PASS contrast dark --accent-text on --bg :: 14.68:1
+PASS contrast dark --accent-text on --surface :: 13.62:1
+PASS contrast dark --magenta-text on --surface :: 8.62:1
+PASS contrast dark accent ink on accent :: 13.23:1
+PASS contrast light --text on --bg :: 15.53:1
+PASS contrast light --text on --surface :: 17.19:1
+PASS contrast light --muted on --bg :: 6.93:1
+PASS contrast light --muted on --surface :: 7.67:1
+PASS contrast light --accent-text on --bg :: 5.53:1
+PASS contrast light --accent-text on --surface :: 6.12:1
+PASS contrast light --magenta-text on --surface :: 7.32:1
+PASS contrast light accent ink on accent :: 13.23:1
+PASS banned fake content absent: 78%
+PASS banned fake content absent: 128,000
+PASS banned fake content absent: 2,418
+PASS banned fake content absent: Alex Rivera
+PASS banned fake content absent: 46%
+PASS banned fake content absent: Steel Surge
+PASS banned fake content absent: Neon Snake
+PASS banned fake content absent: May 13, 2026
+PASS banned fake content absent: Spring 2026
+PASS not stated used for unknowns :: 38 occurrences
+PASS rumour meter has no percentage
+PASS comma rule clean
+PASS laptop breakpoint
+PASS tablet breakpoint
+PASS mobile breakpoint
+PASS TV breakpoint
+PASS reduced motion
+PASS focus visible
+PASS tap target token
+PASS no horizontal scroll guard
+PASS sitemap /
+PASS sitemap /news/
+PASS sitemap /gta-6/
+PASS sitemap /play/
+PASS sitemap /about/
+PASS sitemap /contact/
+PASS robots sitemap line
+PASS switch regeneration runs
+PASS switch: canonical plus OG plus JSON-LD moved :: 6/6 routes
+PASS switch: zero old base leftovers in pages
+PASS switch: sitemap moved
+PASS switch: robots moved
+PASS switch: internal relative links unchanged
+PASS HTML plus CSS plus JS under 300 KB :: 152814 bytes
+Contrast floors: dark 8.62:1, light 5.53:1
+Total HTML+CSS+JS: 152814 bytes
+Passed: 126  Failed: 0  Total: 126
