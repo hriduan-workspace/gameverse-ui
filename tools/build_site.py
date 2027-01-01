@@ -77,16 +77,16 @@ PLAY_TILES = [
 # Exact approved-design imagery. Generated to match the concept subject,
 # composition, palette, placement. No living creatures. No palm trees.
 IMAGES = {
-    "hero": ("assets/img/hero-vice-skyline-vi-controller.jpg", 1600, 900,
+    "hero": ("assets/img/hero-vice-skyline-vi-controller.jpg", 2400, 1350,
              "Vice City style neon skyline at dusk with a gradient sun, glowing VI letters, "
              "lime light trails plus a black game controller. Abstract concept art, not gameplay."),
-    "hub": ("assets/img/gta6-hub-neon-vi-controller.jpg", 1200, 800,
+    "hub": ("assets/img/gta6-hub-neon-vi-controller.jpg", 2016, 1344,
             "Giant neon VI letters over a dark city skyline with a black game controller. "
             "Abstract concept art, not gameplay."),
-    "card": ("assets/img/card-handheld-neon-circuit.jpg", 1000, 666,
+    "card": ("assets/img/card-handheld-neon-circuit.jpg", 1600, 1072,
              "Handheld gaming console lit in lime plus magenta against glowing circuit traces. "
              "Illustrative artwork."),
-    "play": ("assets/img/play-arcade-cabinet-neon.jpg", 1000, 666,
+    "play": ("assets/img/play-arcade-cabinet-neon.jpg", 1600, 1072,
              "Neon arcade cabinet with geometric game shapes plus a floating controller outline. "
              "Illustrative artwork."),
 }
