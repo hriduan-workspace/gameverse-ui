@@ -24,6 +24,8 @@ def load_base_url():
 BASE_URL = load_base_url()
 PAGES_BASE = BASE_URL
 LIVE = "https://game-verse.live"
+CONSORTIUM = "https://hriduan-workspace.github.io/omor-consortium/"
+TECHNOGALAXY = "https://technogalaxy.tech/"
 AKAMAI_URL = LIVE + "/news/akamai-delivered-nearly-2-exabytes-of-gta-6-and-blocked-a-471-gbps-attack/"
 LUCIA_URL = LIVE + "/news/gta-6-lucia-steps-into-live-action-in-travis-scott-music-video/"
 
@@ -225,9 +227,9 @@ def footer(prefix):
     </nav>
     <div>
       <h2>Network</h2>
+      <p><a href="https://hriduan-workspace.github.io/omor-consortium/">Omor Consortium</a> is the hub for the wider group.</p>
       <p><a href="https://technogalaxy.tech/">TechnoGalaxy</a> for evidence-led technology coverage.</p>
-      <p>UniBuddy. Live address: Not stated.</p>
-      <p>Auralyn. Live address: Not stated.</p>
+      <p>Only interconnected destinations are linked from GameVerse.</p>
     </div>
     <div>
       <h2>Standards</h2>
@@ -451,6 +453,78 @@ def home_page():
     {briefing_panel()}
   </div>
 
+
+  <div class="row-grid row-two">
+    <section class="panel rich-copy" data-module="label-guide" aria-labelledby="label-guide-title">
+      <h2 id="label-guide-title">Reading a GameVerse Story in Thirty Seconds</h2>
+      <p>Start with the label beside the headline. That single word tells you how far the evidence goes before you read a line of the story itself.</p>
+      <h3>Confirmed means settled</h3>
+      <p>A confirmed claim rests on a primary source. Think of an official statement, a court record, a measured test with the method shown. Nothing weaker earns the word.</p>
+      <h3>Reported means attributed</h3>
+      <p>A reported claim comes from credible reporting that GameVerse names openly. The Akamai traffic figures carry this label because Akamai published the numbers itself. Attribution stays visible so readers can weigh the source directly.</p>
+      <h3>Unconfirmed means awaiting proof</h3>
+      <p>Allegations, leaks, screenshots without provenance all sit here. The Boobie Ike likeness claims stay unconfirmed because a filing states claims. A filing never proves them by itself.</p>
+      <h3>Speculation plus estimate stay named</h3>
+      <p>Reasoned guessing is labelled speculation in plain sight. Modelled sales figures carry the estimate label because no official total backs them. Hope never gets dressed as arithmetic here.</p>
+    </section>
+    <section class="panel rich-copy" data-module="rumour-explained" aria-labelledby="rumour-explained-title">
+      <h2 id="rumour-explained-title">The Rumour Meter, Explained Honestly</h2>
+      <p>The meter on this page reads Unverified. That word is deliberate. A percentage would claim a signal count that nobody here has measured.</p>
+      <h3>What would move the marker</h3>
+      <ul class="fact-list">
+        <li>A primary statement from the publisher moves a claim toward confirmed.</li>
+        <li>Named reporting from established outlets moves a claim toward reported.</li>
+        <li>Anonymous posts, cropped screenshots, recycled leaks move nothing at all.</li>
+        <li>Silence from primary sources keeps the marker exactly where it sits.</li>
+      </ul>
+      <h3>Why no number appears</h3>
+      <p>Numbers feel precise even when they are invented. GameVerse would rather show an honest word than a confident figure with nothing underneath it. When verified signals exist, the meter will say so with the evidence attached.</p>
+    </section>
+  </div>
+  <div class="row-grid row-three">
+    <section class="panel rich-copy" data-module="coverage-scope" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">What GameVerse Covers</h2>
+      <ul class="fact-list">
+        <li>GTA 6 reporting first, with evidence labels on every claim.</li>
+        <li>Gaming industry stories checked against primary records.</li>
+        <li>Culture stories where games meet film, music, sport.</li>
+        <li>Guides built only from verified material.</li>
+        <li>Browser play as a quiet secondary shelf.</li>
+      </ul>
+    </section>
+    <section class="panel rich-copy" data-module="never-covers" aria-labelledby="never-title">
+      <h2 id="never-title">What GameVerse Never Covers</h2>
+      <ul class="fact-list">
+        <li>Free-to-claim game roundups stay off this site entirely.</li>
+        <li>Giveaway posts stay off this site entirely.</li>
+        <li>Discount roundups stay off this site entirely.</li>
+        <li>Leaked images without verified provenance never run here.</li>
+        <li>Invented release dates, prices, sales totals never run here.</li>
+      </ul>
+    </section>
+    <section class="panel rich-copy" data-module="daily-rhythm" aria-labelledby="rhythm-title">
+      <h2 id="rhythm-title">The Daily Rhythm</h2>
+      <p>Reporting comes first each day. Stories are checked, labelled, published on the live publication, then shared with the article link attached.</p>
+      <p>A quiet day produces fewer stories. That trade is accepted openly. One verified story beats four padded ones, every single time.</p>
+      <p>GTA 6 stays the priority desk while reader interest runs high. Priority never lowers the evidence bar. If anything, the bar rises where hype runs loudest.</p>
+    </section>
+  </div>
+  <section class="panel rich-copy" data-module="priority-explained" aria-labelledby="priority-title">
+    <h2 id="priority-title">Why GTA 6 Leads, Why Play Waits</h2>
+    <div class="desk-grid">
+      <div>
+        <h3>GTA 6 priority</h3>
+        <p>Reader demand around GTA 6 dwarfs every other desk. Claims multiply faster than evidence, so a careful hub earns its place. Trailers, map claims, character coverage, release talk each keep a labelled home on the hub page.</p>
+        <p><a href="gta-6/">Open the GTA 6 Hub <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div>
+        <h3>Play stays secondary</h3>
+        <p>Browser games live near the bottom of the page by design. The arcade is a break between articles, never the headline act. Shelves stay generic until the catalogue is verified title by title.</p>
+        <p><a href="play/">Visit the play shelf <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </div>
+  </section>
+
   {play_strip(prefix)}
   <p class="search-empty" data-search-empty hidden>No story on this page matches that search yet.
   Try the <a href="news/">news index</a> for the full list.</p>
@@ -504,6 +578,39 @@ def news_page():
   Nothing here is scored from trailers, leaks, rumours.</p>
   <p>Current review list: Not stated. The desk opens with verified play.</p>
 </section>
+
+<section class="panel rich-copy" data-module="coverage-desks" aria-labelledby="desks-title">
+  <h2 id="desks-title">Coverage Desks, Explained</h2>
+  <div class="desk-grid">
+    <div><h3>GTA 6 desk</h3><p>The priority desk. Trailer evidence, map claims, character coverage, release talk. Every item keeps its label from first draft to final share.</p></div>
+    <div><h3>Industry desk</h3><p>Company statements, court filings, measured data. Social posts start a check here. Social posts never finish one.</p></div>
+    <div><h3>Culture desk</h3><p>Games meeting music, film, sport, fashion. The Lucia live-action appearance lives on this desk, with verified appearance separated from fan theory.</p></div>
+    <div><h3>Reviews desk</h3><p>Scores wait for hands-on time with released games. Trailers earn breakdowns. Trailers never earn review scores.</p></div>
+  </div>
+</section>
+<div class="row-grid row-two">
+  <section class="panel rich-copy" data-module="evidence-workflow" aria-labelledby="workflow-title">
+    <h2 id="workflow-title">How a Story Earns Its Label</h2>
+    <ol class="steps">
+      <li><strong>Find the primary source.</strong> Official statements, filings, direct measurements outrank everything else.</li>
+      <li><strong>Check attribution.</strong> Named reporting keeps its name attached. Anonymous claims stay unconfirmed.</li>
+      <li><strong>Separate claim from proof.</strong> A lawsuit filing proves a filing happened. The claims inside still need a record.</li>
+      <li><strong>Label before writing.</strong> The evidence label is chosen before the headline, never fitted afterwards.</li>
+      <li><strong>Publish with unknowns visible.</strong> Missing details read as Not stated in the open.</li>
+      <li><strong>Update in public.</strong> Stronger evidence upgrades a label with the change visible to readers.</li>
+    </ol>
+  </section>
+  <section class="panel rich-copy" data-module="corrections-policy" aria-labelledby="news-corrections-title">
+    <h2 id="news-corrections-title">Corrections Policy</h2>
+    <p>Errors get fixed in the open. A wrong label is corrected where readers saw it, with the stronger source named.</p>
+    <p>Allegations that collapse get downgraded visibly. Estimates replaced by official totals get retired visibly. Quiet edits that hide a mistake have no place here.</p>
+    <h3>Archive reading guide</h3>
+    <p>Older stories keep the label they earned on publication day. Read the date beside each card before quoting a figure. A reported number from December stays a reported number until a primary source settles it.</p>
+    <h3>Topic guide</h3>
+    <p>GTA 6 stories gather on the hub. Industry plus culture stories gather here. Guides gather on the guides desk once verified material opens each one.</p>
+  </section>
+</div>
+
 {briefing_panel()}
 {play_strip(prefix)}'''
     return page_shell(prefix, "News",
@@ -582,6 +689,35 @@ def gta6_page():
   <h2 id="gta6-guides-title">Guides Finder</h2>
   <ul class="guide-list">{guides_rows()}</ul>
 </section>
+<div class="row-grid row-two">
+  <section class="panel rich-copy" data-module="label-examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Labels With Real Examples</h2>
+    <h3>Reported: the Akamai figures</h3>
+    <p>Akamai reported nearly 2 exabytes of GTA 6 delivery traffic plus a blocked 471 Gbps attack. Named source, published figures, clear attribution. That combination earns Reported.</p>
+    <h3>Reported: Lucia in live action</h3>
+    <p>The live-action music video appearance is reported coverage. Fan theories built on top of the appearance stay speculation, labelled separately.</p>
+    <h3>Unconfirmed: likeness lawsuit claims</h3>
+    <p>Court claims state allegations. Until a record settles them, every claim in that file stays unconfirmed, however often it gets repeated elsewhere.</p>
+    <h3>Estimate: sales figures</h3>
+    <p>Circulating sales numbers come from models. No official total is stated here, so the estimate label rides on every figure.</p>
+  </section>
+  <section class="panel rich-copy" data-module="watch-next" aria-labelledby="watch-title">
+    <h2 id="watch-title">What to Watch Next</h2>
+    <p>No dates are promised here. Watch for signal types instead of calendar guesses.</p>
+    <ul class="fact-list">
+      <li>Publisher statements settle release plus price questions.</li>
+      <li>Official trailer releases settle footage questions frame by frame.</li>
+      <li>Court records settle likeness claims one way or the other.</li>
+      <li>Official sales reporting retires every estimate in circulation.</li>
+      <li>Named network reporting updates the traffic picture with attribution.</li>
+    </ul>
+    <h3>Leak handling policy</h3>
+    <p>Leaked material needs verified provenance plus rights checks before any use. Unverified leaks are never presented as official, confirmed, a screenshot. Fan work is labelled fan work, proudly and plainly.</p>
+    <h3>Trailer plus map claim handling</h3>
+    <p>Trailer breakdowns separate frame evidence from theory. Map claims stay unconfirmed until primary evidence lands. A convincing fan map remains a fan map.</p>
+  </section>
+</div>
+
 {briefing_panel()}
 {play_strip(prefix)}'''
     return page_shell(prefix, "GTA 6",
@@ -631,6 +767,30 @@ def play_page():
   <ul class="latest-list">{latest_rows(prefix)}</ul>
   <p class="search-empty" data-search-empty hidden>No story matches that search.</p>
 </section>
+
+<div class="row-grid row-two">
+  <section class="panel rich-copy" data-module="shelf-guides" aria-labelledby="shelf-title">
+    <h2 id="shelf-title">Shelf Guides</h2>
+    <h3>Arcade shelf</h3><p>Quick sessions built for the browser. Short rounds suit a break between articles.</p>
+    <h3>Racing shelf</h3><p>Short races with no download step. Keyboard control keeps setup near zero.</p>
+    <h3>Sports shelf</h3><p>Fast matches between articles. Pick a shelf, play a round, return to the reporting.</p>
+    <h3>Puzzle shelf</h3><p>Calm challenges for a quiet minute. Slower pace, same zero-download rule.</p>
+  </section>
+  <section class="panel rich-copy" data-module="play-honesty" aria-labelledby="play-honesty-title">
+    <h2 id="play-honesty-title">Honest Play Notes</h2>
+    <h3>Why play stays secondary</h3>
+    <p>GameVerse is a newsroom with an arcade attached. The shelf order on every page says so without a speech. News leads, play follows.</p>
+    <h3>Session tips</h3>
+    <ul class="fact-list">
+      <li>Short sessions suit browser play best.</li>
+      <li>A wired connection keeps timing steadier than weak Wi-Fi.</li>
+      <li>Closing heavy tabs frees memory for smoother rounds.</li>
+      <li>Breaks protect eyes plus wrists during longer sessions.</li>
+    </ul>
+    <h3>Accessibility notes</h3>
+    <p>Shelf names stay plain. Tiles carry large tap targets. Colour never carries meaning alone on this page. Game-level accessibility details stay Not stated until verified title by title.</p>
+  </section>
+</div>
 {briefing_panel()}'''
     return page_shell(prefix, "Play",
                       "Play on GameVerse. Free browser games, news first",
@@ -677,11 +837,36 @@ def about_page():
 </div>
 <section class="panel" data-module="network" aria-labelledby="network-title">
   <h2 id="network-title">The Wider Network</h2>
-  <p><a href="https://technogalaxy.tech/">TechnoGalaxy</a> covers technology with the same evidence habit.</p>
-  <p>UniBuddy live address: Not stated. Auralyn live address: Not stated.</p>
+  <p><a href="https://hriduan-workspace.github.io/omor-consortium/">Omor Consortium</a> is the hub for the wider planned group. Every interconnected website can be reached from that hub.</p>
+  <p><a href="https://technogalaxy.tech/">TechnoGalaxy</a> covers technology with the same evidence habit. It is the interconnected sister publication.</p>
+  <p>GameVerse links only to interconnected destinations plus the Omor Consortium hub. Nothing else is linked from here.</p>
+  <p>Farzana Foundation sits in the wider planned group. Readers reach it through the Omor Consortium hub, keeping this page inside the interconnected circle.</p>
   <p>The live GameVerse publication sits at <a href="{LIVE}/">game-verse.live</a>.
   This rebuild preview carries no custom domain yet, by design.</p>
 </section>
+<div class="row-grid row-two">
+  <section class="panel rich-copy" data-module="mission" aria-labelledby="mission-title">
+    <h2 id="mission-title">Mission</h2>
+    <p>GameVerse exists to make gaming claims readable at a glance. A reader should know within seconds whether a story rests on proof, reporting, allegations, guessing, modelling.</p>
+    <p>GTA 6 leads coverage because demand plus noise both run highest there. The same standard guards every desk, from industry filings to culture crossovers.</p>
+    <h3>Ownership, stated honestly</h3>
+    <p>GameVerse sits inside the planned Omor Consortium group. Planned is the honest word. The group design exists, incorporation plus capital claims stay unstated here until they are real.</p>
+  </section>
+  <section class="panel rich-copy" data-module="standards-deep" aria-labelledby="standards-deep-title">
+    <h2 id="standards-deep-title">Standards in Practice</h2>
+    <ul class="fact-list">
+      <li>Primary sources outrank social posts, always.</li>
+      <li>Allegations stay allegations until a record settles them.</li>
+      <li>Estimates never wear the clothes of official totals.</li>
+      <li>Unknown details read as Not stated in the open.</li>
+      <li>Artwork is labelled artwork, never evidence.</li>
+      <li>Corrections happen in public with sources named.</li>
+    </ul>
+    <h3>Contact routes</h3>
+    <p>Tips plus corrections travel through the <a href="{prefix}contact/">contact page</a>. The live publication sits at <a href="{LIVE}/">game-verse.live</a>.</p>
+  </section>
+</div>
+
 {briefing_panel()}
 {play_strip(prefix)}'''
     return page_shell(prefix, "About",
@@ -721,6 +906,32 @@ def contact_page():
     Verified corrections update the label in public, with the change visible.</p>
     <p>Leaked material needs provenance plus rights checks before any use.
     Unverified leaks are never presented as official.</p>
+  </section>
+</div>
+<div class="row-grid row-two">
+  <section class="panel rich-copy" data-module="what-to-send" aria-labelledby="send-title">
+    <h2 id="send-title">What to Send</h2>
+    <h3>Tips</h3>
+    <p>Send the claim plus the strongest source behind it. A primary document beats a screenshot of a post about a document.</p>
+    <h3>Corrections</h3>
+    <p>Send the story link, the line in question, the source that settles it. Verified corrections update labels in public.</p>
+    <h3>Press</h3>
+    <p>Press notes travel through the same channels. Response timing stays Not stated rather than promised loosely.</p>
+    <h3>Response honesty</h3>
+    <p>Every message cannot receive a personal reply. Silence never means agreement. Silence means the queue won that day.</p>
+  </section>
+  <section class="panel rich-copy" data-module="contact-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions, Answered Plainly</h2>
+    <div class="faq">
+      <details><summary>Why is there no newsroom email here?</summary>
+      <p>Newsroom email stays Not stated until one is published properly. Facebook plus Instagram channels above are live today.</p></details>
+      <details><summary>Can leaked material be sent in?</summary>
+      <p>Provenance plus rights checks come before any use. Unverified leaks are never presented as official.</p></details>
+      <details><summary>How fast do corrections land?</summary>
+      <p>Timing stays Not stated. Verified corrections jump the queue, with the change visible where readers saw the error.</p></details>
+      <details><summary>Where do full articles live?</summary>
+      <p>Full articles live on the live publication. This preview links there for every story card.</p></details>
+    </div>
   </section>
 </div>
 {briefing_panel()}
@@ -1071,6 +1282,20 @@ td a:hover{color:var(--accent-text)}
   .panel{padding:1.05rem}
   .play-strip{padding:1.05rem}
 }
+
+.rich-copy p{margin:.55rem 0}
+.rich-copy h3{font-family:var(--font-display);font-size:1.08rem;margin:1rem 0 .35rem}
+.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:.7rem}
+.steps li{counter-increment:step;padding-inline-start:2.6rem;position:relative}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:1.8rem;height:1.8rem;
+  border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;
+  display:grid;place-items:center;font-size:.85rem}
+.faq{display:grid;gap:.7rem}
+.faq details{border:1px solid var(--border);border-radius:var(--radius-sm);padding:.4rem 1rem;background:var(--surface-2)}
+.faq summary{cursor:pointer;font-weight:700;min-height:var(--tap);display:flex;align-items:center}
+.faq details p{margin:.4rem 0 .8rem}
+.desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:560px){.desk-grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
