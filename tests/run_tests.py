@@ -165,6 +165,56 @@ def main():
         check(label, needle in haystack)
     check("no horizontal scroll guard", "overflow-x" in css or "minmax(0,1fr)" in css)
 
+    # Exact approved-design imagery: files, placement, alt, dimensions, relative paths.
+    image_files = ["assets/img/hero-vice-skyline-vi-controller.jpg",
+                   "assets/img/gta6-hub-neon-vi-controller.jpg",
+                   "assets/img/card-handheld-neon-circuit.jpg",
+                   "assets/img/play-arcade-cabinet-neon.jpg"]
+    for rel in image_files:
+        path = os.path.join(ROOT, rel)
+        check(f"image exists {rel}", os.path.isfile(path) and os.path.getsize(path) > 10000,
+              f"{os.path.getsize(path) if os.path.isfile(path) else 0} bytes")
+    placement = {"": ["hero-vice", "gta6-hub", "card-handheld", "play-arcade"],
+                 "news/": ["card-handheld"], "gta-6/": ["gta6-hub"],
+                 "play/": ["play-arcade"], "about/": ["hero-vice"],
+                 "contact/": ["card-handheld"]}
+    for route, needles in placement.items():
+        for needle in needles:
+            check(f"image placement /{route} {needle}", needle in pages.get(route, ""))
+    img_problems = []
+    for route, html_text in pages.items():
+        for tag in re.findall(r"<img\b[^>]*>", html_text):
+            src = re.search(r'src="([^"]+)"', tag)
+            alt = re.search(r'alt="([^"]*)"', tag)
+            if not src or src.group(1).startswith(("/", "http://", "https://")):
+                img_problems.append(f"/{route} non-relative src")
+            if not alt or len(alt.group(1)) < 20:
+                img_problems.append(f"/{route} weak alt")
+            if 'width="' not in tag or 'height="' not in tag:
+                img_problems.append(f"/{route} missing dimensions")
+            if 'loading="' not in tag:
+                img_problems.append(f"/{route} missing loading")
+    check("every img relative with alt plus dimensions plus loading",
+          not img_problems, "; ".join(img_problems[:5]))
+    check("hero image eager on home",
+          'hero-vice-skyline-vi-controller.jpg" width="1600" height="900"' in home
+          and 'fetchpriority="high"' in home)
+    check("hero art labelled not gameplay", "Abstract concept art, not gameplay" in home)
+    check("og:image from central base",
+          f'<meta property="og:image" content="{base}/assets/img/hero-vice' in home)
+
+    # Cut-off, overlap, glitch guards in CSS.
+    for needle, label in [("overflow-x:clip", "horizontal scroll clip guard"),
+                          ("object-fit:cover", "image cover fit"),
+                          ("clamp(", "clamp typography"),
+                          (".table-wrap{overflow-x:auto", "table scrolls inside panel"),
+                          ("min-width:0", "grid children can shrink"),
+                          ("@media (max-width:400px)", "small mobile audit breakpoint"),
+                          ("overflow-wrap:break-word", "long words wrap")]:
+        check(label, needle in css)
+    check("no fixed height clipping panels",
+          not re.search(r"\.panel\{[^}]*height:", css))
+
     # Sitemap plus robots carry the configured base.
     sitemap = read("sitemap.xml")
     for route in ROUTES:

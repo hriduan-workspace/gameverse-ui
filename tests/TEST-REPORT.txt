@@ -110,6 +110,31 @@ PASS reduced motion
 PASS focus visible
 PASS tap target token
 PASS no horizontal scroll guard
+PASS image exists assets/img/hero-vice-skyline-vi-controller.jpg :: 287941 bytes
+PASS image exists assets/img/gta6-hub-neon-vi-controller.jpg :: 192928 bytes
+PASS image exists assets/img/card-handheld-neon-circuit.jpg :: 88712 bytes
+PASS image exists assets/img/play-arcade-cabinet-neon.jpg :: 147702 bytes
+PASS image placement / hero-vice
+PASS image placement / gta6-hub
+PASS image placement / card-handheld
+PASS image placement / play-arcade
+PASS image placement /news/ card-handheld
+PASS image placement /gta-6/ gta6-hub
+PASS image placement /play/ play-arcade
+PASS image placement /about/ hero-vice
+PASS image placement /contact/ card-handheld
+PASS every img relative with alt plus dimensions plus loading
+PASS hero image eager on home
+PASS hero art labelled not gameplay
+PASS og:image from central base
+PASS horizontal scroll clip guard
+PASS image cover fit
+PASS clamp typography
+PASS table scrolls inside panel
+PASS grid children can shrink
+PASS small mobile audit breakpoint
+PASS long words wrap
+PASS no fixed height clipping panels
 PASS sitemap /
 PASS sitemap /news/
 PASS sitemap /gta-6/
@@ -123,7 +148,7 @@ PASS switch: zero old base leftovers in pages
 PASS switch: sitemap moved
 PASS switch: robots moved
 PASS switch: internal relative links unchanged
-PASS HTML plus CSS plus JS under 300 KB :: 152814 bytes
+PASS HTML plus CSS plus JS under 300 KB :: 121360 bytes
 Contrast floors: dark 8.62:1, light 5.53:1
-Total HTML+CSS+JS: 152814 bytes
-Passed: 126  Failed: 0  Total: 126
+Total HTML+CSS+JS: 121360 bytes
+Passed: 151  Failed: 0  Total: 151
