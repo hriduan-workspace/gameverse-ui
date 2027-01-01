@@ -148,7 +148,7 @@ PASS switch: zero old base leftovers in pages
 PASS switch: sitemap moved
 PASS switch: robots moved
 PASS switch: internal relative links unchanged
-PASS HTML plus CSS plus JS under 300 KB :: 121360 bytes
+PASS HTML plus CSS plus JS under 300 KB :: 121288 bytes
 Contrast floors: dark 8.62:1, light 5.53:1
-Total HTML+CSS+JS: 121360 bytes
+Total HTML+CSS+JS: 121288 bytes
 Passed: 151  Failed: 0  Total: 151
