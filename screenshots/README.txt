@@ -12,3 +12,10 @@ Retry, 1 January 2027 evening: headless Chrome retried with no-sandbox plus
 disable-gpu flags against the local home page. Same refusal. Same policy error.
 Audit fallback: CSS inspection at 360, 768, 1280, 1600, 1920 widths plus
 automated overflow, clamp, object-fit, table-scroll guard tests in the suite.
+
+Retry, 2 January 2027: headless Chrome retried at 390 by 844 phone size during
+the footer correction pass. Same refusal. Same policy error. No screenshot made.
+Fallback proof: CSS computation at 320, 360, 390, 768, 1024, 1280, 1600, 1920
+widths plus 174 automated checks covering footer stacking, tap targets,
+safe-area clearance, wrapping navigation, shrinkable tracks, width arithmetic.
+Phone visual confirmation from Hriduan remains the final narrow-width check.
