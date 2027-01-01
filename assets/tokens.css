@@ -1,0 +1,23 @@
+/* GameVerse design tokens. Vice Editorial plus Arcade Press.
+   Dark: deep navy, lime, magenta. Light: warm ivory, identical modules. */
+:root{
+  --accent:#aef20a; --accent-ink:#101a05; --magenta-solid:#ff2e93;
+  --cyan:#39d5e8; --gold:#ffd319;
+  --space-1:.5rem; --space-2:.85rem; --space-3:1.25rem; --space-4:2rem;
+  --radius:18px; --radius-sm:12px; --tap:44px;
+  --font-display:Georgia,'Iowan Old Style','Times New Roman',serif;
+  --font-body:Verdana,Geneva,'Segoe UI',sans-serif;
+  --shell:min(1600px,100% - 2rem);
+}
+:root[data-theme="dark"]{
+  --bg:#050b18; --bg-soft:#081226; --surface:#0a1528; --surface-2:#0d1b33;
+  --text:#f4f7ef; --muted:#b3c0d4; --border:#21365a;
+  --accent-text:#b8f135; --magenta-text:#ff8fbe; --cyan-text:#6fe3f2;
+  --focus:#ffd319; --header-bg:rgba(5,11,24,.94); --chip-bg:#0d1b33;
+}
+:root[data-theme="light"]{
+  --bg:#f6f1e7; --bg-soft:#efe7d7; --surface:#fffdf7; --surface-2:#fbf6ea;
+  --text:#131a24; --muted:#44536a; --border:#ddd2bd;
+  --accent-text:#476b00; --magenta-text:#a8005c; --cyan-text:#006b7a;
+  --focus:#8a5a00; --header-bg:rgba(246,241,231,.95); --chip-bg:#fbf6ea;
+}
