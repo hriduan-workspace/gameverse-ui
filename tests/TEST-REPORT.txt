@@ -99,7 +99,7 @@ PASS banned fake content absent: Steel Surge
 PASS banned fake content absent: Neon Snake
 PASS banned fake content absent: May 13, 2026
 PASS banned fake content absent: Spring 2026
-PASS not stated used for unknowns :: 38 occurrences
+PASS not stated used for unknowns :: 30 occurrences
 PASS rumour meter has no percentage
 PASS comma rule clean
 PASS laptop breakpoint
@@ -162,6 +162,38 @@ PASS footer fits 1600px :: shell 1568px, 4 columns near 368px
 PASS footer fits 1920px :: shell 1600px, 4 columns near 376px
 PASS final Pages base is hriduan-workspace :: https://hriduan-workspace.github.io/gameverse-ui
 PASS zero old base leftovers shipped
+PASS outbound hosts all interconnected or hub
+PASS outbound host set measured :: game-verse.live, hriduan-workspace.github.io, technogalaxy.tech, www.facebook.com, www.instagram.com
+PASS consortium hub link in footer /
+PASS consortium hub link in footer /news/
+PASS consortium hub link in footer /gta-6/
+PASS consortium hub link in footer /play/
+PASS consortium hub link in footer /about/
+PASS consortium hub link in footer /contact/
+PASS consortium hub prominent on about
+PASS removed sister name absent #1
+PASS removed sister name absent #2
+PASS old foundation name count zero in pages
+PASS old foundation name count zero shipped
+PASS Farzana Foundation named on about
+PASS rich content / label-guide
+PASS rich content / rumour-explained
+PASS rich content / coverage-scope
+PASS rich content / never-covers
+PASS rich content / daily-rhythm
+PASS rich content / priority-explained
+PASS rich content /news/ coverage-desks
+PASS rich content /news/ evidence-workflow
+PASS rich content /news/ corrections-policy
+PASS rich content /gta-6/ label-examples
+PASS rich content /gta-6/ watch-next
+PASS rich content /play/ shelf-guides
+PASS rich content /play/ play-honesty
+PASS rich content /about/ mission
+PASS rich content /about/ standards-deep
+PASS rich content /contact/ what-to-send
+PASS rich content /contact/ contact-faq
+PASS completeness table in README
 PASS sitemap /
 PASS sitemap /news/
 PASS sitemap /gta-6/
@@ -175,7 +207,7 @@ PASS switch: zero old base leftovers in pages
 PASS switch: sitemap moved
 PASS switch: robots moved
 PASS switch: internal relative links unchanged
-PASS HTML plus CSS plus JS under 300 KB :: 122229 bytes
+PASS HTML plus CSS plus JS under 300 KB :: 139295 bytes
 Contrast floors: dark 8.62:1, light 5.53:1
-Total HTML+CSS+JS: 122229 bytes
-Passed: 178  Failed: 0  Total: 178
+Total HTML+CSS+JS: 139295 bytes
+Passed: 210  Failed: 0  Total: 210

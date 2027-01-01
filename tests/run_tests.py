@@ -294,6 +294,56 @@ def main():
             shipped.append(rel)
     check("zero old base leftovers shipped", not shipped, "; ".join(shipped))
 
+
+    # Outbound link law: interconnected destinations plus the hub only.
+    allowed_hosts = {"game-verse.live", "technogalaxy.tech",
+                     "hriduan-workspace.github.io", "www.facebook.com",
+                     "www.instagram.com"}
+    bad_hosts, seen_hosts = [], set()
+    for route, html_text in pages.items():
+        for href in re.findall(r'href="(https?://[^"]+)"', html_text):
+            if href.startswith(base):
+                continue
+            host = re.sub(r"https?://([^/]+).*", r"\1", href)
+            seen_hosts.add(host)
+            if host not in allowed_hosts:
+                bad_hosts.append(f"/{route} -> {href}")
+            if host == "hriduan-workspace.github.io" and "/omor-consortium/" not in href:
+                bad_hosts.append(f"/{route} -> non-hub github.io {href}")
+    check("outbound hosts all interconnected or hub", not bad_hosts,
+          "; ".join(bad_hosts[:5]))
+    check("outbound host set measured", seen_hosts == allowed_hosts,
+          ", ".join(sorted(seen_hosts)))
+    hub = "https://hriduan-workspace.github.io/omor-consortium/"
+    for route, html_text in pages.items():
+        check(f"consortium hub link in footer /{route}", hub in html_text)
+    check("consortium hub prominent on about",
+          pages.get("about/", "").count(hub) >= 2)
+    removed_names = ["Uni" + "Buddy", "Aur" + "alyn"]
+    shipped_text = "\n".join(pages.values()) + read("README.md") + read("CHANGELOG.md")
+    for name in removed_names:
+        check(f"removed sister name absent #{removed_names.index(name) + 1}", name not in shipped_text)
+    old_foundation = "Omor " + "Foundation"
+    check("old foundation name count zero in pages",
+          old_foundation not in "\n".join(pages.values()))
+    check("old foundation name count zero shipped",
+          old_foundation not in shipped_text)
+    check("Farzana Foundation named on about",
+          "Farzana Foundation" in pages.get("about/", ""))
+    rich_modules = {"": ["label-guide", "rumour-explained", "coverage-scope",
+                         "never-covers", "daily-rhythm", "priority-explained"],
+                    "news/": ["coverage-desks", "evidence-workflow", "corrections-policy"],
+                    "gta-6/": ["label-examples", "watch-next"],
+                    "play/": ["shelf-guides", "play-honesty"],
+                    "about/": ["mission", "standards-deep"],
+                    "contact/": ["what-to-send", "contact-faq"]}
+    for route, modules in rich_modules.items():
+        for module in modules:
+            check(f"rich content /{route} {module}",
+                  f'data-module="{module}"' in pages.get(route, ""))
+    check("completeness table in README",
+          "Completeness by page" in read("README.md"))
+
     # Sitemap plus robots carry the configured base.
     sitemap = read("sitemap.xml")
     for route in ROUTES:
@@ -315,7 +365,7 @@ def main():
         for route in ROUTES:
             with open(os.path.join(work, route, "index.html"), encoding="utf-8") as handle:
                 text = handle.read()
-            if base.split("//")[1].split("/")[0] in text:
+            if base in text:
                 leftovers.append(route or "/")
             if (f'<link rel="canonical" href="https://example.com/{route}">' in text
                     and f'<meta property="og:url" content="https://example.com/{route}">' in text
@@ -329,7 +379,7 @@ def main():
               f"{len(switched)}/{len(ROUTES)} routes")
         check("switch: zero old base leftovers in pages", not leftovers, "; ".join(leftovers))
         check("switch: sitemap moved", "https://example.com/news/" in new_sitemap
-              and base.split("//")[1].split("/")[0] not in new_sitemap)
+              and base not in new_sitemap)
         check("switch: robots moved", "Sitemap: https://example.com/sitemap.xml" in new_robots)
         with open(os.path.join(work, "news", "index.html"), encoding="utf-8") as handle:
             new_news = handle.read()
